@@ -215,3 +215,22 @@ replacement yields an unauthenticated server.
 
 **Next:** `REQUIREMENTS-AUTH-RBAC.md` (reaches 100% and delivers RBAC) and
 `REQUIREMENTS-VERSIONING.md` (independent, ships anytime).
+
+## 2026-11-30 — GitHub organization move recorded
+
+The owner confirmed `aiguru-info/flow-wiser` as the canonical GitHub repository.
+Recorded the location and account-separation rule in `AGENTS.md`; updated current
+clone, vulnerability-reporting (including the security documentation index) and backup instructions. Published image/package
+names and point-in-time records retain their existing names and provenance.
+
+Work is isolated on `docs/org-move-20261130` at
+`/tmp/flow-wiser-org-move-20261130`, based on `origin/apache2-only` at `5e5c34ef`.
+This lane owns only the organization-move documentation. The shared checkout's
+folder allow-list commit `fd77a057` and untracked artwork were preserved;
+its owning session and accepted handoff remain unconfirmed.
+
+Validation: ESLint passed for all six changed Markdown files, and
+`git diff --check` passed. Repository-wide `pnpm lint` failed with 37 errors
+and 140 warnings outside these files, including an empty-function error in
+`packages/observe/src/infrastructure/store/ObserveContext.test.tsx`.
+No application build or runtime test was needed for this documentation change.

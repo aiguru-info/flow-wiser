@@ -33,7 +33,7 @@ before those directories are touched. **Pushing a recovered branch requires auth
 
 |                      |                                                          |
 | -------------------- | -------------------------------------------------------- |
-| Authoritative remote | `github.com/dblagbro/flow-wiser`                         |
+| Authoritative remote | `github.com/aiguru-info/flow-wiser`                      |
 | Working copy         | `/mnt/s/code/flow-wiser` (NFS4)                          |
 | Baseline branch      | `apache2-only`                                           |
 | Pre-methodology tag  | `pre-methodology-20260811` → `ffae9952` (**local only**) |
@@ -80,7 +80,7 @@ responsibilities. Two rules bind anyone working in this repository:
 never clone over `/mnt/s` itself:
 
 ```bash
-git clone https://github.com/dblagbro/flow-wiser.git /mnt/s/code/flow-wiser
+git clone https://github.com/aiguru-info/flow-wiser.git /mnt/s/code/flow-wiser
 cd /mnt/s/code/flow-wiser && git checkout apache2-only
 ```
 

@@ -36,5 +36,5 @@ Deliberately listed, because a security document containing only good news is no
 
 ## Reporting a vulnerability
 
-Open a [security advisory](https://github.com/dblagbro/flow-wiser/security/advisories/new) rather
+Open a [security advisory](https://github.com/aiguru-info/flow-wiser/security/advisories/new) rather
 than a public issue. We would rather hear it from you than read it in an advisory later.

@@ -196,6 +196,16 @@ exactly like a code change.
 
 ## 8. Git and release rules
 
+**Repository location — owner confirmed 2026-11-30:** the canonical repository is
+`https://github.com/aiguru-info/flow-wiser` under the `aiguru-info` organization.
+The former `github.com/dblagbro/flow-wiser` address is retired. Repository names and
+contents are unchanged by the move. Use the organization address for new GitHub
+links and remotes; verify remote access and fetch before committing or pushing.
+Published image and package names are unchanged, including `dblagbro/flow-wiser`.
+The move grants no authority to change repository settings, access, protections,
+credentials, releases or deployments. Keep native accounts and histories separate;
+report connector access failures without switching to another account's login.
+
 -   Work on a branch. `main` is the deployable patched line; `apache2-only` is the
     Apache-2.0 continuation line. Do not commit directly to either without being asked.
 -   Commit only what you changed. **Never `git add -A` from a parent directory** — this working

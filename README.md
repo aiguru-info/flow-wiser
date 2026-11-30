@@ -166,7 +166,7 @@ flowise=4.0.1   flowise-components=4.0.1   flowise-ui=4.0.1   vm2=3.12.2
 Or build it yourself, from source, and watch the gates fire:
 
 ```bash
-git clone https://github.com/dblagbro/flow-wiser && cd flow-wiser
+git clone https://github.com/aiguru-info/flow-wiser && cd flow-wiser
 docker build --no-cache --pull \
   --build-arg NODE_VERSION=22 \
   --build-arg FLOWISE_VERSION=4.0.1 \
