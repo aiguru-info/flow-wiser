@@ -3,7 +3,7 @@
 Upstream Flowise stopped accepting security reports when it was sunset in August 2026.
 Its `SECURITY.md` read, verbatim:
 
-> *"we are no longer accepting new security vulnerability reports for this repository."*
+> _"we are no longer accepting new security vulnerability reports for this repository."_
 
 Flow-Wiser exists in part to close that gap. **This fork does accept reports.**
 
@@ -23,11 +23,11 @@ published after that has no vendor to route to.
 
 Verified 2026-08-05 against the published images:
 
-| Image tag | Server package actually shipped |
-| --- | --- |
-| `flowiseai/flowise:3.1.2` | `flowise@3.1.2` |
-| `flowiseai/flowise:3.1.3` | `flowise@3.1.2` ❌ |
-| `flowiseai/flowise:3.1.4` | `flowise@3.1.2` ❌ |
+| Image tag                 | Server package actually shipped |
+| ------------------------- | ------------------------------- |
+| `flowiseai/flowise:3.1.2` | `flowise@3.1.2`                 |
+| `flowiseai/flowise:3.1.3` | `flowise@3.1.2` ❌              |
+| `flowiseai/flowise:3.1.4` | `flowise@3.1.2` ❌              |
 
 `flowise@3.1.3` and `@3.1.4` **are** published correctly on npm — but no official Docker
 image ever contained them.
@@ -60,7 +60,7 @@ docker build --no-cache --pull \
 ## Reporting a vulnerability
 
 Open a **private security advisory** via
-[Security → Report a vulnerability](https://github.com/dblagbro/flow-wiser/security/advisories/new)
+[Security → Report a vulnerability](https://github.com/aiguru-info/flow-wiser/security/advisories/new)
 on this repository. Please do not open a public issue for an unfixed vulnerability.
 
 Include: affected version, deployment shape (Docker/npm/source), reproduction steps,
@@ -88,15 +88,15 @@ that require attacker-supplied flows to already be installed by an administrator
 
 ## Hardening notes for operators
 
-- **Do not expose Flowise directly to the internet.** Put it behind a reverse proxy with
-  authentication, and bind the container to `127.0.0.1` rather than `0.0.0.0`.
-- Several historical RCEs are reachable **pre-authentication**; network exposure is the
-  single biggest risk multiplier.
-- `FLOWISE_USERNAME` / `FLOWISE_PASSWORD` **no longer do anything** in 3.x. They were
-  removed from the server in the 2025-05-27 refactor. If your compose file still sets
-  them, they are dead config — your real credentials live in the application database.
-- Pin your image version explicitly and verify the installed server version after every
-  upgrade, per the table above.
+-   **Do not expose Flowise directly to the internet.** Put it behind a reverse proxy with
+    authentication, and bind the container to `127.0.0.1` rather than `0.0.0.0`.
+-   Several historical RCEs are reachable **pre-authentication**; network exposure is the
+    single biggest risk multiplier.
+-   `FLOWISE_USERNAME` / `FLOWISE_PASSWORD` **no longer do anything** in 3.x. They were
+    removed from the server in the 2025-05-27 refactor. If your compose file still sets
+    them, they are dead config — your real credentials live in the application database.
+-   Pin your image version explicitly and verify the installed server version after every
+    upgrade, per the table above.
 
 ## Upstream advisory archive
 
