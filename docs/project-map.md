@@ -1,11 +1,11 @@
 # Project map
 
-**Last updated: 2026-08-11** · **Mapped at:** `apache2-only` @ `ffae9952` · **Version:** `3.1.4-fw10`
+**Routes, entities and migrations rechecked 2026-12-05.** Original inventory from 2026-08-11 at `apache2-only` @ `ffae9952` · **Version:** `3.1.4-fw10`
 
 Structural map of the repository. Counts are observed, not asserted — regenerate this document
 when structure changes (`daily-refactor` and `master-refactor` are responsible for that).
 
-## Surface inventory
+## Surface inventory on 2026-08-11
 
 | Surface                                          | Count               |
 | ------------------------------------------------ | ------------------- |
@@ -23,10 +23,7 @@ when structure changes (`daily-refactor` and `master-refactor` are responsible f
 | GitHub Actions workflows                         | 11                  |
 | Kubernetes / Helm / Terraform manifests          | **0**               |
 
-⚠️ **Migration counts are not equal across engines.** `AGENTS.md §5` requires a migration to be
-added for all four. Some of this spread may be legitimately engine-specific and inherited from
-upstream. **Unverified** — tracked in `remediation-plan.md`; do not treat as either a defect or
-a non-issue until someone confirms which.
+**Rechecked 2026-12-05** at application base `5e5c34ef`. Migration counts exclude each engine’s index file. All engines share 52 migrations. The parity test explicitly lists the six engine-specific migrations and the engines that require each one. [Migration parity test](../packages/server/test/database/migration-parity.test.ts)
 
 ## Entry points
 
@@ -58,8 +55,7 @@ ui ──HTTP──▶ server ──▶ components ──▶ agentflow, observe
 
 ## APIs and contracts
 
--   **62 route groups** under `packages/server/src/routes/<kebab-case>/`, all mounted in
-    `routes/index.ts`. Base path `/api/v1/`.
+-   **62 local route directories** as of 2026-12-05. `routes/index.ts` mounts 61 of these and 11 identity routers under `/api/v1/`. The `files` directory has no active mount.
 -   Notable groups: `predictions`, `internal-predictions`, `chatflows`, `chatflows-streaming`,
     `public-chatflows`, `public-chatbots`, `public-executions`, `credentials`, `variables`,
     `documentstore`, `vectors`, `upsert-history`, `executions`, `evaluations`, `mcp-server`,
@@ -95,9 +91,9 @@ tag and historical commit (`AGENTS.md §0`).
 ## Persistence
 
 -   TypeORM. Engines: **sqlite, postgres, mysql, mariadb**.
--   Entities: `packages/server/src/database/entities/` (23 files), registered in `entities/index.ts`.
+-   Entities: `database/entities/index.ts` registers 22 core entity classes and includes 14 identity entity classes as of 2026-12-05.
     Identity entities use `identity_`-prefixed tables.
--   Migrations: `database/migrations/<engine>/` — see the count caveat above.
+-   Migrations: `database/migrations/<engine>/` — see the verified per-engine counts above.
 -   Migration tooling: `database/migration-tool/`.
 -   **SQLite is single-writer and does not survive horizontal scaling** — Postgres is required
     before running replicas. See `platform-roadmap.md`.

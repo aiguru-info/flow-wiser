@@ -1,14 +1,14 @@
 # Current state
 
-**Last updated: 2026-11-14** (the section directly below) · **Observed at:** `apache2-only` @ `d6748264`, `main` @ `8ed82d2f`
+**Last checked 2026-12-05.** Earlier sections retain their original dates. The sections from “Branches” onward describe the 2026-08-11 checkout.
 
-**Everything from "Branches" onward is the 2026-08-11 observation at `ffae9952` and has not been
-re-verified.** Where it disagrees with the section below, the section below is the later
-observation.
+## Observed 2026-12-05
 
-What is verifiably true in the tree right now. Every line here was observed, not inferred from
-another document. For the public-facing narrative see [`STATUS.md`](STATUS.md) — **which is
-currently stale and contradicts this document** (see Drift below).
+The remote continuation branch was at `5e5c34ef` and `main` was at `8ed82d2f`. The root, server, UI and components manifests in the continuation tree declare `4.0.1`. GitHub lists `v3.1.4-fw10` as its latest release. Docker Hub returned HTTP 404 for the `4.0.1` tag. Its `latest` tag resolved to digest `sha256:3541935ac7bb1f0c9beff9e8c748211017a86466fb7b3e2b371d144f093c07e0`. The package version inside that image remains unverified. [Docker Hub tags](https://hub.docker.com/r/dblagbro/flow-wiser/tags) · [GitHub releases](https://github.com/aiguru-info/flow-wiser/releases)
+
+On documentation PR #145 at `9e32cac1`, hosted lint, build, discovery and coverage passed. Cypress failed in its test step. The Docker build and clean-room guard passed. The secret-scanning action stopped during setup because its wrapper required an organization license. These results apply to the PR checkout. [CI checks](https://github.com/aiguru-info/flow-wiser/pull/145/checks)
+
+A local image built from the source at `9e32cac1` reported Flowise 4.0.1. A replacement container preserved a synthetic SQLite account when the fresh volume was mounted at `/home/node`. The same check at the previous README target, `/root/.flowise`, lost the account. [Volume test](qa-notes.md#sqlite-persistence-on-fresh-docker-volumes)
 
 ## Observed 2026-11-14
 

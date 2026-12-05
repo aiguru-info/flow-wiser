@@ -49,3 +49,7 @@ unauthorized burst is invisible), and the accessibility set (UI-04/06/07).
 
 None of these blocks the disclosure fix. All of them should land before this is described as a
 security-hardened release.
+
+## 2026-12-05 publication check
+
+The source version is `4.0.1`. The corresponding Docker Hub tag returned HTTP 404 and GitHub lists `v3.1.4-fw10` as its latest release. A release owner must select a candidate commit and verify its required checks and built image before publication. The December observation and PR checks are recorded in [current state](current-state.md#observed-2026-12-05).

@@ -51,3 +51,15 @@ and drift are in [`remediation-plan.md`](remediation-plan.md) as RM-01…RM-10.
 > The last full QA run of record is the `3.1.4-fw8-rc2` sweep of 2026-08-09/10, documented in
 > [`testing.md`](testing.md) and [`bug-log.md`](bug-log.md). Those results are **three fork
 > versions old**; whether each finding remains closed at `fw10` is unverified (RM-08).
+
+## 2026-12-05 · Documentation catch-up
+
+Rechecked Docker Hub’s versioned and latest tag endpoints, GitHub’s releases, and the individual jobs for PR #145. The observations are recorded in [current state](current-state.md#observed-2026-12-05). Compared local route mounts, registered entity classes and per-engine migration counts with the project map. Reconciled the archived PR index with the retained patch filenames for BL-03. In the 2026-11-30 overlap review, the Redis utility suite passed all 15 tests with ts-jest in transpile-only mode on Node 22.23.5. That run covered the existing Redis helper. Docker and telemetry comparisons were static.
+
+The frozen installation used Node 22.23.2 and pnpm 10.26.0. Local lint passed with 16 warnings and the build passed in all six packages. Baseline test discovery counted 189 files, yet coverage executed only 185 suites. The new check rejected the old UI manifest; after the manifest correction, discovery passed and the coverage task included the remaining four suites and 81 UI tests. All 4,201 tests in 189 suites passed in the normal test run. The tests ran with outbound networking disabled.
+
+### SQLite persistence on fresh Docker volumes
+
+Built the root Dockerfile from application source at `9e32cac1` with `NODE_VERSION=22` and `FLOWISE_VERSION=4.0.1`. The local image reported Flowise 4.0.1 on Node 22.23.5. Each boot ran as UID 1000 with home `/home/node`, network disabled and no published ports. Each container answered the internal ping before the account check.
+
+For each mount target, the first container created one synthetic account through normal bootstrap. A replacement container reused the same fresh volume and encryption settings, with bootstrap credentials omitted. On the legacy `/root/.flowise` mount, `flowise admin:list` returned zero matching accounts after replacement. On the `/home/node` mount, it returned the same account ID. Both pairs started and answered ping. The [README](../README.md#start-a-new-sqlite-instance) now documents the verified fresh-volume procedure. No existing installation or volume was examined.

@@ -263,3 +263,15 @@ emits the relative `href="favicon.ico"` that caused the site-wide leak.
 -   **Git history necessarily contains the licensed files.** All 307 upstream tags are preserved, so
     the 127 files exist at historical commits. Stated in `LICENSE.md`/`FORK.md`; cannot be changed
     without destroying the fork's provenance.
+
+## DOC-REL-01 · Versioned image availability
+
+Open as of 2026-12-05. The README now gives local source-build instructions. Publication and verification of the versioned image remain with the release owner. See [release readiness](release-readiness.md#2026-12-05-publication-check).
+
+## CI-UI-01 · Coverage omitted the UI workspace
+
+Fixed and verified locally on 2026-12-05. See the [bug log](bug-log.md#2026-12-05--ci-ui-01-ui-tests-skipped-by-the-coverage-job) and [test instructions](testing.md#2026-12-05--workspace-coverage).
+
+## DOC-VOL-01 · Fresh SQLite volume mount
+
+The README correction was verified on fresh named volumes on 2026-12-05. The test covered container replacement and account persistence. Existing installations require their own data-location and recovery checks before changing mounts.

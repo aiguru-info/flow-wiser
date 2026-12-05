@@ -25,6 +25,11 @@ first.
 
 ---
 
+## 2026-12-05 · Unreleased
+
+-   Corrected the source-image instructions for new SQLite installations. A fresh named volume mounted at `/home/node` preserves the database when a container is replaced.
+-   Added the UI workspace to the CI coverage command and checked its participation during test discovery.
+
 ## [Unreleased]
 
 ### Changed — action may be required

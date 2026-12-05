@@ -70,8 +70,8 @@ Inside `packages/server/src`:
 -   `identity/` — **the clean-room replacement.** `rbac/` (`Permissions.ts`, `PermissionCheck.ts`),
     `tenancy/`, `crypto/`, `middleware/`, `routes/`, `services/`, `PlatformManager.ts`.
     This is the licence-critical module: changes here need the clean-room rules applied.
--   `routes/` — 63 route groups mounted in `routes/index.ts`.
--   `database/` — 24 entity files; 52 migrations shared by `sqlite`, `postgres`, `mysql` and
+-   `routes/` — 62 local route directories, of which 61 are mounted in `routes/index.ts`, alongside 11 identity router mounts.
+-   `database/` — 36 registered entity classes (22 core and 14 identity); 52 migrations shared by `sqlite`, `postgres`, `mysql` and
     `mariadb`, plus six declared engine-specific ones.
     **A migration added for one engine must be added for all four** — enforced by
     `test/database/migration-parity.test.ts`.

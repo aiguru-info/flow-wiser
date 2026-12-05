@@ -84,20 +84,23 @@ that determines whether this is safe. An ADR is warranted.
 
 ---
 
-### BL-03 · Triage the 344 unreviewed upstream contributions
+### BL-03 · Triage the archived upstream contributions
 
 **Raised:** 2026-08-12 by Operator · **Status:** Proposed · **Size:** XL · **Value:** High
 
 `upstream-archive/` preserves **347 open pull requests** from FlowiseAI/Flowise, captured
 2026-08-05 before the 2026-08-10 archive lock, as `git am`-able patches with **original authorship
-intact**. Only **3** have been acted on. The other **344 have never been reviewed.**
+intact**. The August snapshot and later refresh have different counts; the table
+below preserves the previous adoption accounting, while the dated observation
+below records the files present on 2026-11-30. Reviewed deferrals and overlapping
+fixes must not be counted as unread contributions.
 
-|                      |                                                                                                                                                                                                                                          |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Archived open PRs    | **347** (`pr-814` … `pr-6711`)                                                                                                                                                                                                           |
-| Acted on             | **25** — #6682, #6683, #6706, then #6672, #5371, #5255 (pull request #26), #6416, #6635, #6532, #6644, #6143, #6301, #6561, #6725, #6543, #6517, #6601, #6689, #6482 (2026-11-13), #6615, #6353, #6373, #6478, #6491, #6530 (2026-11-14) |
-| Never reviewed       | **322**                                                                                                                                                                                                                                  |
-| Archived open issues | 698                                                                                                                                                                                                                                      |
+|                                |                                                                                                                                                                                                                                          |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Archived open PRs              | **347** (`pr-814` … `pr-6711`)                                                                                                                                                                                                           |
+| Acted on                       | **25** — #6682, #6683, #6706, then #6672, #5371, #5255 (pull request #26), #6416, #6635, #6532, #6644, #6143, #6301, #6561, #6725, #6543, #6517, #6601, #6689, #6482 (2026-11-13), #6615, #6353, #6373, #6478, #6491, #6530 (2026-11-14) |
+| Not adopted in that accounting | **322** (includes reviewed deferrals; not an unread count)                                                                                                                                                                               |
+| Archived open issues           | 698                                                                                                                                                                                                                                      |
 
 `MANIFEST.md` is explicit that the snapshot exists so the backlog stays "reviewable and
 **re-appliable**" — captured, not fulfilled. Nothing was lost, but nothing was gained either.
@@ -195,6 +198,50 @@ initialization`), so it cannot be shown failing before and passing after without
     for that node exists; not adopted blind.
 -   **#6521** and **#6630** no longer apply after the fixes above.
 
+**Observed and compared 2026-11-30** — at `apache2-only` base `5e5c34ef`:
+
+-   **Archive accounting:** the current PR index has 346 entries and `patches/`
+    contains 350 patch files. The four patch numbers absent from the refreshed
+    index are #6626, #6680, #6708 and #6709. The existing
+    [`DELTA-2026-08-12.md`](../upstream-archive/DELTA-2026-08-12.md) explains the
+    refresh from 347 to 346 open PRs (three arrivals, four departures). These
+    retained patch files are not evidence of lost work. The older 322 figure
+    subtracts 25 recorded adoptions from the original 347; it is not a verified
+    count of unreviewed patches and also includes the deferrals listed above.
+-   **#6670 / #6642 rechecked, not newly discovered:** the August delta already
+    records their Docker-version-pinning purpose as covered. Current
+    `docker/Dockerfile` installs `flowise@${FLOWISE_VERSION}` and checks installed
+    equals requested for an explicit version. #6670 would restore a stale 3.1.3
+    default; #6642 also changes the inherited upstream Docker Hub publisher,
+    whose three jobs currently declare `if: false`. Neither was applied, and no
+    publish workflow was changed or dispatched. This was a source comparison,
+    not a new image build or proof of publisher execution.
+-   **#6636 / #6610 not adopted:** their Redis escaping purpose is already
+    covered by the #6601 adoption. Current write and read regexes include the
+    dot and backslash as well as punctuation; #6636 changes only read-side
+    handling and omits those cases. Existing Redis tests exercise escaping,
+    unescaping and metadata JSON round trips. Neither patch applies cleanly to
+    the current utility, so applying them is not an additional fix.
+-   **#6637 not adopted as a series:** its first commit is the same Redis change
+    as #6636, and its telemetry opt-out purpose is already covered by #6635.
+    However, its parser accepts `1` and only lowercase `true`; current code
+    accepts case-insensitive `true` and does not accept `1`. Applying it blindly
+    would make an existing `TRUE` opt-out stop working. Any deliberate extension
+    to accept `1` needs to preserve current inputs and have regression coverage.
+
+All five patch file lists were checked first and contain no protected paths.
+`git apply --check` rejects all five against this base. No patch was applied and
+no new adoption is claimed. Follow-up testing is recorded in `qa-notes.md`.
+
+**Additional 2026-11-30 review decisions, recovered 2026-12-05.** The review left seven more proposals unapplied:
+
+-   #6493 overlaps the adopted Voyage reranking change. #6539’s condition-branch behavior already has regression coverage.
+-   #6638 proposes TypeScript root directories. The review found no failing build on this line. The six-package build also passed on 2026-12-05.
+-   #6701 changes who may read feedback. #6600 and #6430 need a decision on cancellation and retries for follow-up prompt generation.
+-   #6531 needs equivalent URL-policy coverage for its proposed configuration before adoption.
+
+These are prior review decisions. The 2026-12-05 check matched their numbers and titles to the archive index. The recorded adoption count stays at 25.
+
 **How a patch is adopted** (the method used for everything above): read the diff for behaviour and
 security implications; `git am --keep-non-patch`; run `prettier --check` and `eslint` on the files it
 touched, because `git am` bypasses the pre-commit hook; run its test against the patched source and
@@ -237,7 +284,7 @@ instances) and #6669 (direct variable names in `overrideConfig`).
 force transitive versions here) → `feat` PRs on merit, since each is new surface to maintain
 forever. Drafts last.
 
-**Do not attempt this as one pass.** 344 patches is a programme, not a task. Batch by category,
+**Do not attempt this as one pass.** The archived backlog is a programme, not a task. Batch by category,
 record progress here, and land them in small reviewable groups.
 
 ## Operational

@@ -101,3 +101,15 @@ recurrence fails quickly with the numbers in the log.
 
 **Verification.** Recorded on the pull request that made the change: minimum available memory
 before and after, from the sampler.
+
+## 2026-12-05 · DOC-REL-01
+
+The README recommended pulling `dblagbro/flow-wiser:4.0.1`. The Docker Hub tag endpoint returned 404, while the same repository’s `latest` endpoint returned 200. The corrected instructions build the continuation source and run the local image with `--pull=never`. The versioned registry artifact remains open in the [issue register](ISSUE-REGISTER.md#doc-rel-01--versioned-image-availability).
+
+## 2026-12-05 · CI-UI-01: UI tests skipped by the coverage job
+
+The root coverage command completed successfully after 185 suites. Discovery had counted another four UI suites, but Turbo skipped their workspace because it lacked a coverage script. The candidate adds that script and checks for it during discovery. The corrected coverage command ran five package tasks, including all 81 UI tests.
+
+## 2026-12-05 · DOC-VOL-01: documented volume missed the SQLite data directory
+
+High impact for a fresh install following the old README: an account created in the first container disappeared after container replacement. With the source image’s default non-root user, a new volume mounted at `/home/node` preserved the same account ID. The default database lives beneath that mount in `.flowise`. See the [two-volume check](qa-notes.md#sqlite-persistence-on-fresh-docker-volumes).
