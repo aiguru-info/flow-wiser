@@ -768,3 +768,7 @@ Docker and compose only. See [`platform-roadmap.md`](platform-roadmap.md). Run t
 ## Closed
 
 _(none yet — this document was created 2026-08-11)_
+
+## 2026-12-05 · UI coverage task
+
+Verified locally on the candidate branch. The discovery gate rejected the original UI manifest. With `test:coverage` present, Turbo scheduled five workspaces and the UI ran 81 passing tests. The prior four-package run omitted them. A hosted Node CI result on the candidate is still pending.

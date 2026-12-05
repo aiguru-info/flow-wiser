@@ -502,3 +502,7 @@ refusing an unreadable ref. But it is not run by anything. Wiring it into CI as 
 gate would be wrong — a change always reaches one line first — so where it runs (on a schedule, or
 as a release gate) is a decision still to be made. Until then this gap is closed by a habit, which
 is what failed.
+
+## 2026-12-05 · G10 follow-up: CI skipped the UI workspace
+
+Jest listed all 189 test files, including four UI suites, while Turbo’s coverage run executed only four packages. The UI manifest had a `test` script but no `test:coverage` script. The discovery gate now checks for the coverage script in each workspace that it inventories. It rejected the original UI manifest and accepted the corrected one. All four UI suites then ran in the normal coverage job.

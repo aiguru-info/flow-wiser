@@ -94,6 +94,11 @@ const main = () => {
 
     for (const packageDir of packages) {
         const name = path.relative(REPO_ROOT, packageDir)
+        const manifest = JSON.parse(fs.readFileSync(path.join(packageDir, 'package.json'), 'utf8'))
+        if (!manifest.scripts?.['test:coverage']?.trim()) {
+            console.error(`FAIL  ${name}: missing test:coverage script. Turbo would skip this package in CI.`)
+            process.exitCode = 1
+        }
         const onDisk = walk(packageDir).map((file) => path.resolve(file))
         let discovered
 

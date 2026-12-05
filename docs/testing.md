@@ -184,3 +184,7 @@ was bought with a false result (RM-18).
 
 Useful for isolation: a **fresh** git worktree on local disk (`/home/dblagbro`), one commit, one
 install, one build — then delete it. Do not reuse it for a second commit.
+
+## 2026-12-05 · Workspace coverage
+
+Run `node scripts/assert-test-discovery.js` followed by `pnpm test:coverage --concurrency=1`. Each workspace with a Jest config needs a `test:coverage` script for Turbo to schedule its tests. On this tree there are five such workspaces, including `flowise-ui`.
