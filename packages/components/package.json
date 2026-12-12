@@ -154,7 +154,7 @@
         "composio-core": "^0.5.39",
         "couchbase": "4.4.1",
         "crypto-js": "^4.1.1",
-        "css-what": "^6.1.0",
+        "css-what": "^8.1.0",
         "d3-dsv": "2",
         "dotenv": "^16.0.0",
         "epub2": "^3.0.2",
